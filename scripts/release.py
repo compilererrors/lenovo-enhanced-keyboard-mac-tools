@@ -107,6 +107,13 @@ def main():
         require(release["immutable"] and api("commits/" + tag)["sha"] == revision,
                 "Check the published release and tag.")
         print(release["html_url"])
+        project = REPO.split("/")[-1]
+        try:
+            print(run("gh", "workflow", "run", "update.yml", "--repo", "compilererrors/homebrew-tap",
+                      "--ref", "main", "-f", f"project={project}", "-f", f"tag={tag}"))
+        except subprocess.CalledProcessError:
+            raise SystemExit(f"Release published. Retry only the Homebrew update for {project} {tag} "
+                             "in compilererrors/homebrew-tap.") from None
 
 
 if __name__ == "__main__":
