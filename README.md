@@ -9,7 +9,17 @@ CLI + TUI for reverse engineering and remapping Lenovo Enhanced Performance USB 
 - Applies mappings to macOS (`hidutil property --set ...`).
 - Lets you edit mappings either from CLI or in a small TUI.
 
-## Install
+## Install with Homebrew
+
+Homebrew installs Python and the `lenovokeyb` command on macOS.
+
+```sh
+brew install compilererrors/tap/lenovokeyb
+```
+
+If Homebrew asks for confirmation, check that it names `compilererrors/tap/lenovokeyb` before you approve.
+
+## Install from source
 
 ```bash
 python3 -m pip install -e .
